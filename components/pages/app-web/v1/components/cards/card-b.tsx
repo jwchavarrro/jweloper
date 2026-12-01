@@ -29,7 +29,7 @@ export function CardB({ data, className }: CardBProps) {
    * @type {CardAData}
    * @description Datos de la card A.
    */
-  const { mainImage, title, url, description, tecnologies } = data;
+  const { mainImage, title, url, description, technologies } = data;
 
   const hasLink = Boolean(url);
 
@@ -84,9 +84,9 @@ export function CardB({ data, className }: CardBProps) {
           </main>
 
           <footer>
-            {tecnologies && tecnologies.length > 0 && (
+            {technologies && technologies.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-2">
-                {tecnologies.map((item: string) => (
+                {technologies.map((item: string) => (
                   <BadgeA key={item} text={item} />
                 ))}
               </div>

@@ -22,13 +22,20 @@ import {
 import { NavChats, NavMain, NavSecondary } from "../fragments";
 
 // Import of types
-import type { SidebarDataType } from "../utils/types";
+import type { ChatItemType, SidebarDataType } from "../utils/types";
 
-interface AppSidebarProps {
+export interface AppSidebarProps {
   data: SidebarDataType;
+  chats?: ChatItemType[];
+  onDeleteChat?: (chat: ChatItemType) => void;
 }
 
-export const AppSidebar: React.FC<AppSidebarProps> = ({ data, ...props }) => {
+export const AppSidebar: React.FC<Readonly<AppSidebarProps>> = ({
+  data,
+  chats = [],
+  onDeleteChat,
+  ...props
+}) => {
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -49,7 +56,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ data, ...props }) => {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavChats chats={[]} />
+        <NavChats chats={chats} onDelete={onDeleteChat} />
         <NavSecondary className="mt-auto" />
       </SidebarContent>
     </Sidebar>

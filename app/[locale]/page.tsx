@@ -17,7 +17,8 @@ import { ButtonIcon } from "@/components/atomic-design/molecules";
 // Import of utilities
 import { SOCIAL_MEDIA } from "@/app/utils";
 import { HOME_DATA } from "@/components/pages";
-import { APP_LINKS, ICONS, MULTIMEDIA } from "@/config";
+import { APP_LINKS, ICONS, LAYOUT_CLASSES, MULTIMEDIA } from "@/config";
+import { cn } from "@/lib/utils";
 import { useRouter } from "@/app/[locale]/i18n-navigation";
 
 export default function Home() {
@@ -29,7 +30,7 @@ export default function Home() {
       initial={{ opacity: 0, y: -100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
-      className="relative h-[calc(100vh-96px)]"
+      className={cn("relative flex flex-col", LAYOUT_CLASSES.PAGE_MIN_HEIGHT)}
     >
       {/* Background */}
       <div className="absolute inset-0 z-0 grid grid-cols-2 gap-5 justify-center">
@@ -73,7 +74,7 @@ export default function Home() {
       </div>
 
       {/* Content */}
-      <section className="relative z-10 h-full w-full max-w-11/12 md:max-w-4/5 mx-auto grid grid-cols-1 xl:grid-cols-2 content-center gap-5">
+      <section className="relative z-10 flex-1 w-full px-10 md:px-0 md:max-w-4/5 mx-auto grid grid-cols-1 xl:grid-cols-2 content-center gap-5">
         {/* Column 1 - Image */}
         <motion.div
           initial={{ y: -100, opacity: 0 }}
@@ -127,7 +128,7 @@ export default function Home() {
       </section>
 
       {/* Copyright */}
-      <div className="absolute bottom-0 left-0 right-0 flex items-center justify-center">
+      <div className="relative z-10 flex items-center justify-center pt-5">
         <Typography className="text-[9px]! text-center max-w-56 md:max-w-full text-sm/3">
           {t("copyright", { year: new Date().getFullYear() })}
         </Typography>

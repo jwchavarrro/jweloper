@@ -18,6 +18,9 @@ export const APP_ROUTES = {
         APP_WEB: {
           path: "/app-web",
         },
+        ABOUT_ME: {
+          path: "/app-web#sobre-mi",
+        },
         EXPERIENCE: {
           path: "/app-web#experiencia",
         },

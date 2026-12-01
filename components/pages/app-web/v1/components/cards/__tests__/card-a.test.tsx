@@ -78,7 +78,7 @@ describe("CardA", () => {
     location: "Neiva, Colombia",
     isRemote: true,
     description: ["Desarrollo de aplicaciones web modernas"],
-    tecnologies: ["React", "TypeScript", "Tailwind CSS"],
+    technologies: ["React", "TypeScript", "Tailwind CSS"],
   };
 
   it("should render card component", () => {
@@ -187,7 +187,7 @@ describe("CardA", () => {
   });
 
   it("should not render technologies section when technologies array is empty", () => {
-    const dataWithoutTech = { ...mockData, tecnologies: [] };
+    const dataWithoutTech = { ...mockData, technologies: [] };
     render(<CardA data={dataWithoutTech} />);
     // Los badges no deberían estar presentes
     const badges = screen.queryAllByTestId("badge");
@@ -196,7 +196,7 @@ describe("CardA", () => {
 
   it("should not render technologies section when technologies is undefined", () => {
     const dataWithoutTech = { ...mockData };
-    delete dataWithoutTech.tecnologies;
+    delete dataWithoutTech.technologies;
     render(<CardA data={dataWithoutTech} />);
     const badges = screen.queryAllByTestId("badge");
     expect(badges).toHaveLength(0);

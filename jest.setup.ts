@@ -101,3 +101,21 @@ jest.mock("next-themes", () => ({
   }),
   ThemeProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
+
+// AI SDK (ESM puro): sin red en tests; cada test define el retorno de useChat
+jest.mock("@ai-sdk/react", () => ({
+  useChat: jest.fn(),
+}));
+jest.mock("ai", () => ({
+  DefaultChatTransport: jest.fn(),
+}));
+
+// react-markdown (ESM puro): devuelve el texto sin interpretar
+jest.mock("react-markdown", () => ({
+  __esModule: true,
+  default: ({ children }: { children: string }) => children,
+}));
+jest.mock("remark-gfm", () => ({
+  __esModule: true,
+  default: () => {},
+}));

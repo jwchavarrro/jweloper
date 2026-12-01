@@ -37,7 +37,7 @@ export type ExperienceType = {
   location: string;
   isRemote?: boolean;
   description: string[];
-  tecnologies: string[];
+  technologies: string[];
 };
 
 /**
@@ -56,7 +56,7 @@ export type ProjectType = {
     url?: string;
   } | null;
   url: string;
-  tecnologies: string[];
+  technologies: string[];
 };
 
 /**

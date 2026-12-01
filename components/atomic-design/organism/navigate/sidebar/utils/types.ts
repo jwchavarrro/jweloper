@@ -40,6 +40,7 @@ export type BaseNavItemType = {
  * @description Tipo para el item de chat.
  */
 export type ChatItemType = {
+  id: string;
   name: string;
   url: string;
   icon: string;
