@@ -4,3 +4,7 @@
  */
 
 export * from "./search-instructions";
+export * from "./chat-message";
+export * from "./chat-markdown";
+export * from "./chat-placeholder";
+export * from "./chat-conversation";

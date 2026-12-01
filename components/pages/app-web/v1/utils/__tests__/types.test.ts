@@ -78,7 +78,7 @@ describe("app-web/v1/utils/types", () => {
       expect(card.isRemote).toBe(true);
     });
 
-    it("should accept CardAData with optional tecnologies", () => {
+    it("should accept CardAData with optional technologies", () => {
       const card: CardAData = {
         dates: "2020 - 2021",
         title: "Test Title",
@@ -87,10 +87,10 @@ describe("app-web/v1/utils/types", () => {
         },
         location: "Test Location",
         description: [],
-        tecnologies: ["React", "TypeScript"],
+        technologies: ["React", "TypeScript"],
       };
-      expect(card.tecnologies).toBeDefined();
-      expect(card.tecnologies?.length).toBe(2);
+      expect(card.technologies).toBeDefined();
+      expect(card.technologies?.length).toBe(2);
     });
   });
 
@@ -101,13 +101,13 @@ describe("app-web/v1/utils/types", () => {
         title: "Test Title",
         url: "https://test.com",
         description: ["Description 1"],
-        tecnologies: ["React"],
+        technologies: ["React"],
       };
       expect(card.mainImage).toBe("https://test.com/image.jpg");
       expect(card.title).toBe("Test Title");
       expect(card.url).toBe("https://test.com");
       expect(card.description.length).toBe(1);
-      expect(card.tecnologies.length).toBe(1);
+      expect(card.technologies.length).toBe(1);
     });
 
     it("should accept CardBData with optional images", () => {
@@ -116,7 +116,7 @@ describe("app-web/v1/utils/types", () => {
         title: "Test Title",
         url: "https://test.com",
         description: [],
-        tecnologies: [],
+        technologies: [],
         images: [
           {
             src: "https://test.com/img1.jpg",
@@ -140,20 +140,20 @@ describe("app-web/v1/utils/types", () => {
         title: "Test Title",
         url: "https://test.com",
         description: ["Desc 1", "Desc 2", "Desc 3"],
-        tecnologies: [],
+        technologies: [],
       };
       expect(card.description.length).toBe(3);
     });
 
-    it("should accept CardBData with multiple tecnologies", () => {
+    it("should accept CardBData with multiple technologies", () => {
       const card: CardBData = {
         mainImage: "https://test.com/image.jpg",
         title: "Test Title",
         url: "https://test.com",
         description: [],
-        tecnologies: ["React", "TypeScript", "Next.js"],
+        technologies: ["React", "TypeScript", "Next.js"],
       };
-      expect(card.tecnologies.length).toBe(3);
+      expect(card.technologies.length).toBe(3);
     });
   });
 });

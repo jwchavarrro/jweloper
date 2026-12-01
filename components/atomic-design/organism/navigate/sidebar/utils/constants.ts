@@ -11,6 +11,7 @@ import {
   Languages,
   SquareTerminal,
   LayoutTemplate,
+  MessageSquare,
   type LucideIcon,
 } from "lucide-react";
 import type { SidebarDataType } from "./types";
@@ -31,6 +32,7 @@ export const SIDEBAR_ICONS: Record<string, LucideIcon> = {
   Frame,
   PieChart,
   Map,
+  MessageSquare,
 };
 
 /**
@@ -46,6 +48,10 @@ export const SIDEBAR_DATA: SidebarDataType = {
       icon: "LayoutTemplate",
       isActive: true,
       items: [
+        {
+          title: "aboutMe",
+          url: APP_ROUTES.PUBLIC.PORTFOLIO.APP_WEB.ABOUT_ME.path,
+        },
         {
           title: "experience",
           url: APP_ROUTES.PUBLIC.PORTFOLIO.APP_WEB.EXPERIENCE.path,

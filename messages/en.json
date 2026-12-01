@@ -9,7 +9,6 @@
     "search": "Search...",
     "toggleTheme": "Toggle theme",
     "toggle": "Toggle",
-    "more": "More",
     "remote": "Remote",
     "locales": {
       "es": "Español",
@@ -20,15 +19,14 @@
   "navigation": {
     "portfolio": "Portfolio",
     "appWeb": "Web app",
+    "aboutMe": "About me",
     "experience": "Experience",
     "projects": "Projects",
     "iaChat": "AI chat",
     "newChat": "New chat",
     "searchChat": "Search chat",
     "chats": "Chats",
-    "view": "View",
-    "share": "Share",
-    "delete": "Delete"
+    "deleteChat": "Delete chat: {name}"
   },
   "home": {
     "seniority": "Mid-Level",
@@ -153,9 +151,15 @@
     ],
     "starting": "Starting conversation...",
     "disclaimer": "The chat can make mistakes. Consider rephrasing your question.",
-    "initialResponse": "This is a simulated answer to your question: \"{query}\". In a real implementation, the AI-generated answer would be shown here.",
-    "followUpResponse": "This is a simulated answer to: \"{query}\". In a real implementation, this would connect to an AI service to generate the answer.",
     "submitSearch": "Submit search",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "thinking": "Thinking...",
+    "retry": "Retry",
+    "errors": {
+      "generic": "I couldn't answer right now. Please try again.",
+      "rateLimited": "Too many questions in a row. Wait a minute and try again.",
+      "unavailable": "The chat is not available right now."
+    },
+    "conversationLabel": "Conversation messages"
   }
 }

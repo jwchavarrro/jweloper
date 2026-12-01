@@ -120,7 +120,7 @@ export const EXPERIENCES_APP_WEB: ExperienceBaseType[] = [
     },
     location: "Neiva, Colombia",
     isRemote: true,
-    tecnologies: ["React", "Next.js", "Tailwind CSS", "TypeScript", "GraphQL"],
+    technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript", "GraphQL"],
   },
   {
     id: "prevalentware",
@@ -130,7 +130,7 @@ export const EXPERIENCES_APP_WEB: ExperienceBaseType[] = [
     },
     location: "Neiva, Colombia",
     isRemote: true,
-    tecnologies: [
+    technologies: [
       "React",
       "Next.js",
       "Tailwind CSS",
@@ -149,7 +149,7 @@ export const EXPERIENCES_APP_WEB: ExperienceBaseType[] = [
       name: "Freelance",
     },
     location: "Neiva, Colombia",
-    tecnologies: ["HTML", "CSS", "JavaScript", "WordPress", "Elementor"],
+    technologies: ["HTML", "CSS", "JavaScript", "WordPress", "Elementor"],
   },
   {
     id: "cabi",
@@ -158,7 +158,7 @@ export const EXPERIENCES_APP_WEB: ExperienceBaseType[] = [
       url: APP_LINKS.GENERALS.COMPANY.CABI.url,
     },
     location: "Neiva, Colombia",
-    tecnologies: ["HTML", "CSS", "JavaScript"],
+    technologies: ["HTML", "CSS", "JavaScript"],
   },
 ];
 
@@ -177,7 +177,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       url: APP_LINKS.PORTFOLIO.PROJECTS.RISKHUB.url,
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.RISKHUB.url,
-    tecnologies: [
+    technologies: [
       "Next.js",
       "Tailwind CSS",
       "Shadcn UI",
@@ -198,7 +198,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       url: APP_LINKS.PORTFOLIO.PROJECTS.LACEA.url,
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.LACEA.url,
-    tecnologies: [
+    technologies: [
       "Next.js",
       "Tailwind CSS",
       "Shadcn UI",
@@ -218,7 +218,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       url: APP_LINKS.PORTFOLIO.PROJECTS.PORTALALIADOS.url,
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.PORTALALIADOS.url,
-    tecnologies: [
+    technologies: [
       "Next.js",
       "Tailwind CSS",
       "Shadcn UI",
@@ -237,7 +237,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       name: "Freelance",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.CTRL_CASH.url,
-    tecnologies: [
+    technologies: [
       "Next.js",
       "Tailwind CSS",
       "Shadcn UI",
@@ -256,7 +256,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       name: "Freelance",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.SEARCHING_RICK_AND_MORTY.url,
-    tecnologies: [
+    technologies: [
       "React",
       "Router Dom",
       "Tailwind CSS",
@@ -274,7 +274,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       name: "Freelance",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.CV_LONELINESS.url,
-    tecnologies: ["Angular", "CSS", "TypeScript", "Karma"],
+    technologies: ["Angular", "CSS", "TypeScript", "Karma"],
   },
   {
     id: "leonardoDaVinci",
@@ -284,7 +284,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       name: "Freelance",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.COLEGIO_GIMNASIO_LEONARDO_DA_VINCI.url,
-    tecnologies: ["WordPress", "Elementor"],
+    technologies: ["WordPress", "Elementor"],
   },
   {
     id: "jveloperCv",
@@ -294,7 +294,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
       name: "Freelance",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.JVELOPER_CV.url,
-    tecnologies: [
+    technologies: [
       "Next.js",
       "Tailwind CSS",
       "Shadcn UI",

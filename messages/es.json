@@ -9,7 +9,6 @@
     "search": "Buscar...",
     "toggleTheme": "Cambiar tema",
     "toggle": "Expandir",
-    "more": "Más",
     "remote": "Remoto",
     "locales": {
       "es": "Español",
@@ -20,15 +19,14 @@
   "navigation": {
     "portfolio": "Portafolio",
     "appWeb": "Aplicativo web",
+    "aboutMe": "Sobre mí",
     "experience": "Experiencia",
     "projects": "Proyectos",
     "iaChat": "IA chat",
     "newChat": "Nuevo chat",
     "searchChat": "Buscar chat",
     "chats": "Chats",
-    "view": "Ver",
-    "share": "Compartir",
-    "delete": "Eliminar"
+    "deleteChat": "Eliminar chat: {name}"
   },
   "home": {
     "seniority": "Semi-Senior",
@@ -153,9 +151,15 @@
     ],
     "starting": "Iniciando conversación...",
     "disclaimer": "El Chat puede cometer errores. Considera replantear la pregunta.",
-    "initialResponse": "Esta es una respuesta simulada a tu pregunta: \"{query}\". En una implementación real, aquí se mostraría la respuesta generada por la IA.",
-    "followUpResponse": "Esta es una respuesta simulada a: \"{query}\". En una implementación real, aquí se conectaría con un servicio de IA para generar la respuesta.",
     "submitSearch": "Enviar búsqueda",
-    "clearSearch": "Limpiar búsqueda"
+    "clearSearch": "Limpiar búsqueda",
+    "thinking": "Pensando...",
+    "retry": "Reintentar",
+    "errors": {
+      "generic": "No pude responder en este momento. Intenta de nuevo.",
+      "rateLimited": "Hiciste muchas preguntas seguidas. Espera un minuto e intenta de nuevo.",
+      "unavailable": "El chat no está disponible en este momento."
+    },
+    "conversationLabel": "Mensajes de la conversación"
   }
 }

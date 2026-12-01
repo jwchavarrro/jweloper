@@ -1,139 +1,51 @@
 /**
  * @file app/ia-chat/[id]/page.tsx
- * @description Página dinámica de chat individual.
+ * @description Página dinámica de chat individual. El historial vive en el navegador,
+ * por eso la conversación se monta solo en el cliente (evita desajustes de hidratación).
  */
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { use } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 // Import of components custom
-import { InputSearch } from "@/components/pages/ia-chat/components";
-import { Typography } from "@/components/atomic-design/atoms";
+import {
+  ChatConversation,
+  ChatPlaceholder,
+} from "@/components/pages/ia-chat/fragments";
 
-interface Message {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  timestamp: Date;
+// Import of utilities
+import { useIsMounted } from "@/hooks";
+import { LAYOUT_CLASSES } from "@/config";
+import { INITIAL_QUERY_PARAM } from "@/components/pages/ia-chat/utils";
+
+export interface IaChatIdPageProps {
+  /** Params de la ruta dinámica */
+  readonly params: Promise<{ id: string }>;
 }
 
-export default function IaChatIdPage() {
+export default function IaChatIdPage({ params }: Readonly<IaChatIdPageProps>) {
+  const { id } = use(params);
   const t = useTranslations("iaChat");
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q");
+  const isMounted = useIsMounted();
 
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [currentInput, setCurrentInput] = useState("");
-
-  // Inicializar con la pregunta inicial si existe
-  useEffect(() => {
-    if (initialQuery && messages.length === 0) {
-      const userMessage: Message = {
-        id: crypto.randomUUID(),
-        role: "user",
-        content: initialQuery,
-        timestamp: new Date(),
-      };
-
-      // Simular respuesta de la IA después de un breve delay
-      setTimeout(() => {
-        const assistantMessage: Message = {
-          id: crypto.randomUUID(),
-          role: "assistant",
-          content: t("initialResponse", { query: initialQuery }),
-          timestamp: new Date(),
-        };
-        setMessages([userMessage, assistantMessage]);
-      }, 500);
-    }
-  }, [initialQuery, messages.length, t]);
-
-  /**
-   * Maneja el envío de un nuevo mensaje
-   * @param value Contenido del mensaje
-   */
-  const handleSubmit = (value: string) => {
-    if (!value.trim()) return;
-
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      role: "user",
-      content: value.trim(),
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setCurrentInput("");
-
-    // Simular respuesta de la IA
-    setTimeout(() => {
-      const assistantMessage: Message = {
-        id: crypto.randomUUID(),
-        role: "assistant",
-        content: t("followUpResponse", { query: value.trim() }),
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-    }, 1000);
-  };
+  if (!isMounted) {
+    return (
+      <ChatPlaceholder
+        text={t("starting")}
+        className={LAYOUT_CLASSES.PAGE_HEIGHT}
+      />
+    );
+  }
 
   return (
-    <div className="h-[calc(100vh-96px)] flex flex-col overflow-y-auto">
-      {/* Chat Messages */}
-      <div className="flex-1 container mx-auto px-4 py-6 max-w-4xl">
-        {messages.length === 0 ? (
-          <div className="h-full flex items-center justify-center">
-            <Typography variant="p" className="text-center">
-              {t("starting")}
-            </Typography>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`flex ${
-                  message.role === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
-                <div
-                  className={`max-w-[80%] rounded-md px-4 py-2 duration-300 ease-in-out ${
-                    message.role === "user"
-                      ? "bg-muted-foreground text-muted animate-in slide-in-from-bottom-10"
-                      : "bg-muted animate-in slide-in-from-top-10"
-                  }`}
-                >
-                  <Typography variant="p" className="whitespace-pre-wrap">
-                    {message.content}
-                  </Typography>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Input Search */}
-      <div className="flex flex-col items-center sticky bottom-0 left-0 bg-background z-10">
-        <div className="container mx-auto px-4 py-4 max-w-4xl">
-          <InputSearch
-            placeholder={t("placeholder")}
-            size="lg"
-            value={currentInput}
-            onChange={setCurrentInput}
-            onSubmit={handleSubmit}
-          />
-        </div>
-        <Typography
-          variant="small"
-          className="text-xs! text-muted-foreground text-center"
-        >
-          {t("disclaimer")}
-        </Typography>
-      </div>
-    </div>
+    <ChatConversation
+      key={id}
+      id={id}
+      initialQuery={searchParams.get(INITIAL_QUERY_PARAM)}
+    />
   );
 }

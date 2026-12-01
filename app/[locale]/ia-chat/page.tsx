@@ -13,9 +13,11 @@ import { ChevronUp } from "lucide-react";
 import { Typography } from "@/components/atomic-design/atoms";
 import { InputSearch } from "@/components/pages/ia-chat/components";
 import { SearchInstructions } from "@/components/pages/ia-chat/fragments";
+import { INITIAL_QUERY_PARAM } from "@/components/pages/ia-chat/utils";
 
 // Import of utilities
-import { APP_ROUTES } from "@/config";
+import { APP_ROUTES, LAYOUT_CLASSES } from "@/config";
+import { cn } from "@/lib/utils";
 import { useRouter } from "@/app/[locale]/i18n-navigation";
 
 export default function IaChat() {
@@ -41,7 +43,7 @@ export default function IaChat() {
 
     // Redirigir a la página del chat con la pregunta como query param
     router.push(
-      `${APP_ROUTES.PUBLIC.PORTFOLIO.IA_CHAT.IA_CHAT.path}/${chatId}?q=${encodeURIComponent(value.trim())}`
+      `${APP_ROUTES.PUBLIC.PORTFOLIO.IA_CHAT.IA_CHAT.path}/${chatId}?${INITIAL_QUERY_PARAM}=${encodeURIComponent(value.trim())}`
     );
   };
 
@@ -54,7 +56,12 @@ export default function IaChat() {
   };
 
   return (
-    <div className="h-[calc(100vh-96px)] flex items-center justify-center">
+    <div
+      className={cn(
+        LAYOUT_CLASSES.PAGE_HEIGHT,
+        "flex items-center justify-center"
+      )}
+    >
       <section className="h-full container mx-auto grid grid-rows-2 gap-20 lg:gap-10">
         {/* Flow 1 */}
         <header className="flex items-center lg:items-end justify-center">

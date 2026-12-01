@@ -12,11 +12,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MotionConfig } from "motion/react";
 
 // Import of components custom
-import { Sidebar } from "@/components/atomic-design/organism/navigate";
+import { ChatAwareSidebar } from "./fragments/chat-aware-sidebar";
 
 // Import of utilities
 import { MULTIMEDIA } from "@/config";
-import { SIDEBAR_DATA } from "@/components/atomic-design/organism/navigate/sidebar/utils";
 import { routing } from "@/app/[locale]/i18n-routing";
 import { ThemeProvider } from "./fragments/theme-provider";
 
@@ -73,7 +72,7 @@ export default async function LocaleLayout({
             <ReduxProvider>
               {/* Respeta "reducir movimiento" del sistema en todas las animaciones */}
               <MotionConfig reducedMotion="user">
-                <Sidebar data={SIDEBAR_DATA}>{children}</Sidebar>
+                <ChatAwareSidebar>{children}</ChatAwareSidebar>
               </MotionConfig>
             </ReduxProvider>
           </NextIntlClientProvider>

@@ -28,13 +28,22 @@ import { useIsMounted, useLocaleSwitch } from "@/hooks";
 import { EnumTheme } from "@/app/utils/types";
 
 // Import of types
-import type { SidebarDataType } from "./utils/types";
+import type { ChatItemType, SidebarDataType } from "./utils/types";
 
-interface SidebarProps {
+export interface SidebarProps {
   children: React.ReactNode;
   data: SidebarDataType;
+  /** Conversaciones a listar (opcional) */
+  chats?: ChatItemType[];
+  /** Elimina un chat (opcional) */
+  onDeleteChat?: (chat: ChatItemType) => void;
 }
-export const Sidebar: React.FC<SidebarProps> = ({ children, data }) => {
+export const Sidebar: React.FC<Readonly<SidebarProps>> = ({
+  children,
+  data,
+  chats = [],
+  onDeleteChat,
+}) => {
   // Custom hooks
   const { resolvedTheme, setTheme } = useTheme();
   // El tema solo se conoce en el cliente: evitar diferencias de hidratación
@@ -44,7 +53,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ children, data }) => {
 
   return (
     <SidebarProvider defaultOpen={false}>
-      <AppSidebar data={data} />
+      <AppSidebar data={data} chats={chats} onDeleteChat={onDeleteChat} />
       <SidebarInset>
         <header className="flex h-16 shrink-0 items-center gap-2">
           <div className="flex items-center gap-2 px-4">

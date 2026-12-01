@@ -31,7 +31,7 @@ export type CardAData = {
   location: string;
   isRemote?: boolean;
   description: string[];
-  tecnologies?: string[];
+  technologies?: string[];
 };
 
 /**
@@ -48,5 +48,5 @@ export type CardBData = {
   title: string;
   url: string;
   description: string[];
-  tecnologies: string[];
+  technologies: string[];
 };

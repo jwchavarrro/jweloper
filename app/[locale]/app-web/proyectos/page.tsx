@@ -73,7 +73,7 @@ export default function ProjectsPage() {
                   </td>
                   <td className="p-1 py-3">
                     <div className="flex flex-wrap gap-2">
-                      {project.tecnologies.map((technology: string) => (
+                      {project.technologies.map((technology: string) => (
                         <BadgeA key={technology} text={technology} />
                       ))}
                     </div>
