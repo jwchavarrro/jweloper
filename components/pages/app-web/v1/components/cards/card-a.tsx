@@ -38,7 +38,7 @@ export function CardA({ data, className }: CardAProps) {
     location,
     isRemote,
     description,
-    tecnologies,
+    technologies,
   } = data;
 
   const hasCompanyLink = Boolean(company.url);
@@ -110,9 +110,9 @@ export function CardA({ data, className }: CardAProps) {
           </main>
 
           <footer>
-            {tecnologies && tecnologies.length > 0 && (
+            {technologies && technologies.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-2">
-                {tecnologies.map((item: string) => (
+                {technologies.map((item: string) => (
                   <BadgeA key={item} text={item} />
                 ))}
               </div>

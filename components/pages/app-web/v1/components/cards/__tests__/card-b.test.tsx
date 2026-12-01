@@ -89,7 +89,7 @@ describe("CardB", () => {
     title: "Test Project",
     url: "https://example.com",
     description: ["Test description"],
-    tecnologies: ["React", "TypeScript"],
+    technologies: ["React", "TypeScript"],
   };
 
   it("should render card component", () => {

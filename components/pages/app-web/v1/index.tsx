@@ -269,7 +269,7 @@ export const AppWebV1: React.FC = () => {
                   project.description
                     .split("\n")
                     .map((item: string) => item.trim()) || [],
-                tecnologies: project.tecnologies,
+                technologies: project.technologies,
               }}
             />
           ))}

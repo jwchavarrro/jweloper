@@ -22,7 +22,7 @@ import type { ProjectType } from "@/components/pages/app-web";
 export interface ProjectCardProps {
   readonly project: Pick<
     ProjectType,
-    "name" | "description" | "url" | "tecnologies"
+    "name" | "description" | "url" | "technologies"
   >;
 }
 
@@ -36,7 +36,7 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
       footer={
         <>
           <div className="flex flex-wrap gap-1.5">
-            {project.tecnologies.map((technology) => (
+            {project.technologies.map((technology) => (
               <GlassChip key={technology}>{technology}</GlassChip>
             ))}
           </div>

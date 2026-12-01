@@ -14,11 +14,13 @@ jest.mock("../../utils", () => ({
 
 const mockChats = [
   {
+    id: "chat-1",
     name: "Chat 1",
     url: "#",
     icon: "Frame",
   },
   {
+    id: "chat-2",
     name: "Chat 2",
     url: "#",
     icon: "PieChart",
@@ -53,32 +55,23 @@ describe("NavChats", () => {
     expect(screen.queryByText("Chats")).not.toBeInTheDocument();
   });
 
-  it("should render dropdown menu trigger", () => {
+  it("should not render delete actions without onDelete", () => {
     renderWithProvider(<NavChats chats={mockChats} />);
 
-    const triggers = screen.getAllByRole("button");
-    // Should have at least one trigger for the dropdown
-    expect(triggers.length).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: "Eliminar chat: Chat 1" })
+    ).not.toBeInTheDocument();
   });
 
-  it("should render dropdown menu items when opened", async () => {
+  it("should call onDelete with the chat when its delete action is clicked", async () => {
     const user = userEvent.setup();
-    renderWithProvider(<NavChats chats={mockChats} />);
+    const onDelete = jest.fn();
+    renderWithProvider(<NavChats chats={mockChats} onDelete={onDelete} />);
 
-    // Find and click the dropdown trigger
-    const triggers = screen.getAllByRole("button");
-    const dropdownTrigger = triggers.find(
-      (btn) =>
-        btn.querySelector('span[class*="sr-only"]')?.textContent === "More"
+    await user.click(
+      screen.getByRole("button", { name: "Eliminar chat: Chat 2" })
     );
 
-    if (dropdownTrigger) {
-      await user.click(dropdownTrigger);
-      // Wait for menu items to appear
-      await screen.findByText("Ver");
-      expect(screen.getByText("Ver")).toBeInTheDocument();
-      expect(screen.getByText("Compartir")).toBeInTheDocument();
-      expect(screen.getByText("Eliminar")).toBeInTheDocument();
-    }
+    expect(onDelete).toHaveBeenCalledWith(mockChats[1]);
   });
 });

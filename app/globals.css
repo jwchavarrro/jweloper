@@ -227,6 +227,9 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* Scroll fino y discreto con tokens del tema (claro/oscuro) */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
   }
 
   body {
