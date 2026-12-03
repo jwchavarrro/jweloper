@@ -31,7 +31,7 @@ import { ICONS, MULTIMEDIA } from "@/config";
 import { CV_FILE, SKILLS } from "@/components/pages/app-web/utils/constants";
 
 /** Experiencia mostrada cuando no hay una tecnología activa */
-const DEFAULT_EXPERIENCE = "+3";
+const DEFAULT_EXPERIENCE = "+4";
 
 interface Section01Props {
   readonly anchorId?: string;
@@ -54,7 +54,8 @@ export const Section01: React.FC<Section01Props> = ({ anchorId }) => {
                 src={MULTIMEDIA.BACKGROUNDS.PHOTO_PROFILE}
                 alt="John Chavarro Urrea"
                 fill
-                priority
+                preload
+                sizes="(min-width: 768px) 320px, 176px"
                 className="object-contain drop-shadow-lg"
               />
             </div>

@@ -110,22 +110,22 @@ describe("Section01", () => {
     const user = userEvent.setup();
     render(<Section01 />);
 
-    expect(screen.getByText("+3")).toBeInTheDocument();
+    expect(screen.getByText("+4")).toBeInTheDocument();
 
-    const reactChip = screen.getByText("React").closest("span[tabindex]");
+    const reactChip = screen.getByText("HTML").closest("span[tabindex]");
     expect(reactChip).not.toBeNull();
 
     await user.hover(reactChip as Element);
-    expect(screen.getByText("+2")).toBeInTheDocument();
+    expect(screen.getByText("+5")).toBeInTheDocument();
 
     await user.unhover(reactChip as Element);
-    expect(screen.getByText("+3")).toBeInTheDocument();
+    expect(screen.getByText("+4")).toBeInTheDocument();
 
     (reactChip as HTMLElement).focus();
-    expect(await screen.findByText("+2")).toBeInTheDocument();
+    expect(await screen.findByText("+5")).toBeInTheDocument();
 
     (reactChip as HTMLElement).blur();
-    expect(await screen.findByText("+3")).toBeInTheDocument();
+    expect(await screen.findByText("+4")).toBeInTheDocument();
   });
 
   it("should download the CV file when clicking the download button", async () => {
