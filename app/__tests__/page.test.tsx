@@ -45,9 +45,9 @@ describe("Home Page", () => {
     expect(heading).toHaveTextContent(/desarrollador frontend/i);
   });
 
-  it("should render Semi-Senior text", () => {
+  it("should render the seniority text", () => {
     render(<Home />);
-    const text = screen.getByText("Semi-Senior");
+    const text = screen.getByText("Mid-Level");
     expect(text).toBeInTheDocument();
   });
 

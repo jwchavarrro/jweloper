@@ -57,6 +57,12 @@ ${t("greeting")} — ${t("role")}
 ## About
 ${t("about")}
 
+## Education
+${t("education")}
+
+## Currently learning
+${t("learning")}
+
 ## Experience
 ${toList(experiences)}
 

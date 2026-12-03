@@ -31,6 +31,7 @@ export enum EnumSkills {
   Git = "Git",
   Github = "Github",
   ApiRest = "API REST",
+  GraphQL = "GraphQL",
 }
 
 /**

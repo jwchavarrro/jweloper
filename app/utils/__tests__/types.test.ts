@@ -15,9 +15,9 @@ describe("app/utils/types", () => {
       expect(EnumSkills.ApiRest).toBe("API REST");
     });
 
-    it("should have 10 skill values", () => {
+    it("should have 11 skill values", () => {
       const values = Object.values(EnumSkills);
-      expect(values.length).toBe(10);
+      expect(values.length).toBe(11);
     });
   });
 

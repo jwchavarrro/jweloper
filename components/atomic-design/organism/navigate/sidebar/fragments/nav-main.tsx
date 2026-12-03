@@ -8,7 +8,7 @@
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/app/[locale]/i18n-navigation";
+import { Link, usePathname } from "@/app/[locale]/i18n-navigation";
 
 import {
   Collapsible,
@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/sidebar";
 
 // Import of utilities
-import { getSidebarIcon } from "../utils";
+import { getSidebarIcon, scrollToSameHash } from "../utils";
 
 // Import of types
 import type { BaseNavItemType } from "../utils/types";
@@ -40,6 +40,7 @@ interface NavMainProps {
 export function NavMain({ items }: NavMainProps) {
   const t = useTranslations("navigation");
   const tCommon = useTranslations("common");
+  const pathname = usePathname();
 
   return (
     <SidebarGroup>
@@ -69,7 +70,14 @@ export function NavMain({ items }: NavMainProps) {
                         {item.items?.map((subItem) => (
                           <SidebarMenuSubItem key={subItem.title}>
                             <SidebarMenuSubButton asChild>
-                              <Link href={subItem.url}>
+                              <Link
+                                href={subItem.url}
+                                onClick={(event) => {
+                                  if (scrollToSameHash(subItem.url, pathname)) {
+                                    event.preventDefault();
+                                  }
+                                }}
+                              >
                                 <span>{t(subItem.title)}</span>
                               </Link>
                             </SidebarMenuSubButton>

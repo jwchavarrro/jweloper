@@ -28,6 +28,7 @@ export const APP_WEB_ICONS: Record<string, string> = {
   [EnumSkills.React]: ICONS[EnumSkills.React],
   [EnumSkills.Nextjs]: ICONS[EnumSkills.Nextjs],
   [EnumSkills.ApiRest]: ICONS[EnumSkills.ApiRest],
+  [EnumSkills.GraphQL]: ICONS[EnumSkills.GraphQL],
   [EnumSkills.Git]: ICONS[EnumSkills.Git],
   [EnumSkills.Github]: ICONS[EnumSkills.Github],
   [EnumSocialMedia.Linkedin]: ICONS[EnumSocialMedia.Linkedin],
@@ -49,8 +50,8 @@ export const APP_WEB_VERSIONS = {
  * @description PDF del CV (ruta pública y nombre de descarga), común a v1 y v2.
  */
 export const CV_FILE = {
-  path: "/docs/CV JOHN CHAVARRO 2025.pdf",
-  name: "CV_JOHN_CHAVARRO_2025.pdf",
+  path: "/docs/CV_John_Wilmer_Chavarro_Urrea_ATS.pdf",
+  name: "CV_John_Wilmer_Chavarro_Urrea.pdf",
 } as const;
 
 /**
@@ -77,32 +78,37 @@ export const SKILLS: SkillType[] = [
   {
     name: EnumSkills.React,
     icon: APP_WEB_ICONS[EnumSkills.React],
-    experience: "+2",
+    experience: "+4",
   },
   {
     name: EnumSkills.Nextjs,
     icon: APP_WEB_ICONS[EnumSkills.Nextjs],
-    experience: "+3",
+    experience: "+4",
   },
   {
     name: EnumSkills.TypeScript,
     icon: APP_WEB_ICONS[EnumSkills.TypeScript],
-    experience: "+1",
+    experience: "+4",
   },
   {
     name: EnumSkills.Tailwind,
     icon: APP_WEB_ICONS[EnumSkills.Tailwind],
-    experience: "+2",
+    experience: "+4",
   },
   {
     name: EnumSkills.Github,
     icon: APP_WEB_ICONS[EnumSkills.Github],
-    experience: "+2",
+    experience: "+4",
   },
   {
     name: EnumSkills.ApiRest,
     icon: APP_WEB_ICONS[EnumSkills.ApiRest],
-    experience: "+2",
+    experience: "+4",
+  },
+  {
+    name: EnumSkills.GraphQL,
+    icon: APP_WEB_ICONS[EnumSkills.GraphQL],
+    experience: "+4",
   },
 ];
 
@@ -234,7 +240,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
     date: "2025",
     image: "",
     company: {
-      name: "Freelance",
+      name: "Freelance (Independiente)",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.CTRL_CASH.url,
     technologies: [
@@ -253,7 +259,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
     date: "2025",
     image: "",
     company: {
-      name: "Freelance",
+      name: "Freelance (Independiente)",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.SEARCHING_RICK_AND_MORTY.url,
     technologies: [
@@ -271,7 +277,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
     date: "2025",
     image: "",
     company: {
-      name: "Freelance",
+      name: "Freelance (Independiente)",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.CV_LONELINESS.url,
     technologies: ["Angular", "CSS", "TypeScript", "Karma"],
@@ -281,7 +287,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
     date: "2023",
     image: "",
     company: {
-      name: "Freelance",
+      name: "Freelance (Independiente)",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.COLEGIO_GIMNASIO_LEONARDO_DA_VINCI.url,
     technologies: ["WordPress", "Elementor"],
@@ -291,7 +297,7 @@ export const PROJECTS_APP_WEB: ProjectBaseType[] = [
     date: "2023",
     image: "",
     company: {
-      name: "Freelance",
+      name: "Freelance (Independiente)",
     },
     url: APP_LINKS.PORTFOLIO.PROJECTS.JVELOPER_CV.url,
     technologies: [

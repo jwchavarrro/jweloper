@@ -89,6 +89,8 @@ export default function Home() {
             alt="Photo Profile"
             quality={100}
             fill
+            preload
+            sizes="(min-width: 1280px) 40vw, 90vw"
             className="object-contain drop-shadow-lg"
           />
         </motion.div>
