@@ -43,13 +43,13 @@ export function CardB({ data, className }: CardBProps) {
       {/* Content */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-1 md:gap-3 min-h-40">
         {/* Columna 1 - Fecha */}
-        <div className="relative size-full col-span-2">
+        <div className="relative size-full min-h-24 col-span-2">
           <Image
             src={mainImage}
             alt={title}
             fill
-            priority
             quality={100}
+            sizes="(min-width: 768px) 16vw, 100vw"
             className="object-contain text-[10px]"
           />
         </div>

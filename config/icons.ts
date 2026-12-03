@@ -22,6 +22,7 @@ export const ICONS: Record<string, string> = {
   [EnumSkills.Git]: "devicon-plain:git",
   [EnumSkills.Github]: "cib:github",
   [EnumSkills.ApiRest]: "dashicons:rest-api",
+  [EnumSkills.GraphQL]: "devicon-plain:graphql",
   [EnumSocialMedia.Linkedin]: "devicon-plain:linkedin",
   [EnumSocialMedia.Whatsapp]: "mdi:whatsapp",
   [EnumSocialMedia.Email]: "mdi:email-outline",

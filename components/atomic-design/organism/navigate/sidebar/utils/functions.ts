@@ -24,3 +24,29 @@ export const getSidebarIcon = (iconName: string): LucideIcon => {
   }
   return Icon;
 };
+
+/**
+ * @name scrollToSameHash
+ * @description Si el enlace apunta a la misma página y al mismo hash que la URL actual, hace scroll
+ * a la sección (el navegador no lo hace porque considera que ya está ahí). Devuelve si hizo scroll.
+ * @param url Destino del enlace sin locale (ej. `/app-web#sobre-mi`).
+ * @param pathname Ruta actual sin locale (de `usePathname` de i18n-navigation).
+ */
+export const scrollToSameHash = (url: string, pathname: string): boolean => {
+  const [path, hash] = url.split("#");
+  if (!hash || path !== pathname || globalThis.location.hash !== `#${hash}`) {
+    return false;
+  }
+
+  const section = document.getElementById(hash);
+  if (!section) return false;
+
+  const prefersReducedMotion = globalThis.matchMedia?.(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  section.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    block: "start",
+  });
+  return true;
+};

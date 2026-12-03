@@ -15,7 +15,11 @@ import { BadgeA } from "@/components/atomic-design/molecules";
 // Import of utilities
 import { APP_ROUTES, ICONS } from "@/config";
 import { Link as LocaleLink } from "@/app/[locale]/i18n-navigation";
-import { HEADERS_ALL_PROJECTS } from "@/components/pages/app-web/proyectos";
+import {
+  ALL_PROJECTS_COLUMN_CLASSES,
+  HEADERS_ALL_PROJECTS,
+} from "@/components/pages/app-web/proyectos";
+import { cn } from "@/lib/utils";
 
 // Import of types
 import { useProjects, type ProjectType } from "@/components/pages/app-web";
@@ -49,7 +53,13 @@ export default function ProjectsPage() {
             <thead className="border-b shadow-sm">
               <tr className="text-left tracking-widest">
                 {HEADERS_ALL_PROJECTS.map((header) => (
-                  <th key={header} className="p-1 py-2">
+                  <th
+                    key={header}
+                    className={cn(
+                      "p-1 py-2",
+                      ALL_PROJECTS_COLUMN_CLASSES[header]
+                    )}
+                  >
                     <Typography>{t(`headers.${header}`)}</Typography>
                   </th>
                 ))}
@@ -68,10 +78,20 @@ export default function ProjectsPage() {
                       {project.name}
                     </Typography>
                   </td>
-                  <td className="min-w-32 p-1 py-3">
+                  <td
+                    className={cn(
+                      "min-w-32 p-1 py-3",
+                      ALL_PROJECTS_COLUMN_CLASSES.madeAt
+                    )}
+                  >
                     <Typography>{project.company?.name}</Typography>
                   </td>
-                  <td className="p-1 py-3">
+                  <td
+                    className={cn(
+                      "p-1 py-3",
+                      ALL_PROJECTS_COLUMN_CLASSES.builtWith
+                    )}
+                  >
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((technology: string) => (
                         <BadgeA key={technology} text={technology} />
@@ -82,6 +102,7 @@ export default function ProjectsPage() {
                     <Link
                       href={project.url || ""}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="group flex items-center gap-1"
                     >
                       <Typography className="group-hover:underline group-hover:font-bold transition-all duration-300">
@@ -89,7 +110,7 @@ export default function ProjectsPage() {
                       </Typography>
                       <Icon
                         icon={ICONS.OPEN_IN_NEW}
-                        className="group-hover:translate-x-1 transition-all duration-300"
+                        className="shrink-0 group-hover:translate-x-1 transition-all duration-300"
                       />
                     </Link>
                   </td>

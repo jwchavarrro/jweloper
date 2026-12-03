@@ -90,7 +90,7 @@ export const APP_LINKS = {
         url: "https://www.prevalentware.com/es/",
       },
       CABI: {
-        name: "CABI",
+        name: "Colegio Adventista Baluarte Interamericano",
         url: "http://www.colegioadventistaneiva.edu.co/",
       },
     },
