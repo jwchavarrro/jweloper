@@ -6,13 +6,13 @@
 
 "use client";
 
-import * as React from "react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import * as React from "react";
 
 // Import of components custom
 import { GlassIconButton } from "@/components/glass-design/molecules";
@@ -60,7 +60,7 @@ export function GlassCarousel({
 
       <div className="flex justify-center gap-3 md:justify-start">
         <GlassIconButton
-          icon={ICONS.ARROW_LEFT}
+          icon={ICONS.ARROW_LEFT_01}
           aria-label={previousLabel}
           onClick={() => api?.scrollPrev()}
         />

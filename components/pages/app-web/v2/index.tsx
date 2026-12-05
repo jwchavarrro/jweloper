@@ -21,7 +21,7 @@ import {
 
 export const AppWebV2: React.FC = () => {
   return (
-    <div className="relative isolate h-full snap-y snap-mandatory overflow-y-scroll scroll-smooth [scrollbar-width:none]">
+    <div className="relative isolate h-full snap-y snap-mandatory overflow-y-scroll scroll-smooth scrollbar-none">
       <GlassDistortionFilter />
       <GlassBackdrop className="fixed" />
       <Section01 anchorId="sobre-mi" />
