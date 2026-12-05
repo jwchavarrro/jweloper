@@ -26,7 +26,7 @@ export const MULTIMEDIA = {
     ISOTIPO: `${PUBLIC_IMAGES}/logos/isotipo-jweloper.png`,
   },
   BACKGROUNDS: {
-    PATH_001: `${PUBLIC_IMAGES}/backgrounds/path-001.png`,
+    BROWSER: `${PUBLIC_IMAGES}/backgrounds/hugeicons--app-window.png`,
     PHOTO_PROFILE: `${PUBLIC_IMAGES}/backgrounds/photo-profile.png`,
   },
 };

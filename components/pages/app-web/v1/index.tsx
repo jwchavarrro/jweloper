@@ -6,23 +6,23 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useState, useRef } from "react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useRef, useState } from "react";
 
 // Import of components custom
 import { Icon, Typography } from "@/components/atomic-design/atoms";
 import { CardA, CardB } from "@/components/pages/app-web/v1/components/cards";
 
 // Import of utilities
+import { Link as LocaleLink } from "@/app/[locale]/i18n-navigation";
 import { SOCIAL_MEDIA } from "@/app/utils";
-import { NAVIGATION_APP_WEB_V1_SECTIONS } from "@/components/pages/app-web/v1/utils";
 import {
   APP_WEB_VERSIONS,
   CV_FILE,
 } from "@/components/pages/app-web/utils/constants";
-import { APP_ROUTES, MULTIMEDIA, ICONS } from "@/config";
-import { Link as LocaleLink } from "@/app/[locale]/i18n-navigation";
+import { NAVIGATION_APP_WEB_V1_SECTIONS } from "@/components/pages/app-web/v1/utils";
+import { APP_ROUTES, ICONS, MULTIMEDIA } from "@/config";
 
 // Import of custom hooks
 import { useIsMobile } from "@/hooks";
@@ -262,7 +262,7 @@ export const AppWebV1: React.FC = () => {
             <CardB
               key={project.id}
               data={{
-                mainImage: project.image || MULTIMEDIA.BACKGROUNDS.PATH_001,
+                mainImage: project.image || MULTIMEDIA.BACKGROUNDS.BROWSER,
                 title: project.name,
                 url: project.url || "/",
                 description:

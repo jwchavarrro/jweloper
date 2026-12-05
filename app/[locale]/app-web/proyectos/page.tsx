@@ -5,20 +5,20 @@
 
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
 // Import of components custom
 import { Icon, Typography } from "@/components/atomic-design/atoms";
 import { BadgeA } from "@/components/atomic-design/molecules";
 
 // Import of utilities
-import { APP_ROUTES, ICONS } from "@/config";
 import { Link as LocaleLink } from "@/app/[locale]/i18n-navigation";
 import {
   ALL_PROJECTS_COLUMN_CLASSES,
   HEADERS_ALL_PROJECTS,
 } from "@/components/pages/app-web/proyectos";
+import { APP_ROUTES, ICONS } from "@/config";
 import { cn } from "@/lib/utils";
 
 // Import of types
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
         <LocaleLink href={APP_ROUTES.PUBLIC.PORTFOLIO.APP_WEB.APP_WEB.path}>
           <div className="group flex items-end gap-2">
             <Icon
-              icon={ICONS.ARROW_LEFT}
+              icon={ICONS.ARROW_LEFT_01}
               className="size-7 group-hover:-translate-x-1 transition-all duration-300"
             />
             <Typography className="font-bold">John Chavarro Urrea</Typography>
